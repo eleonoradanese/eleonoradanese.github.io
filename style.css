@@ -1793,9 +1793,7 @@ main > .section:first-child {
   background: var(--coral);
 }
 @keyframes orbit-spin { to { transform: rotate(360deg); } }
-@media (prefers-reduced-motion: reduce) {
-  .role-orbit__spin { animation-duration: 60s; }
-}
+
 
 .project__poster--spread,
 .project__poster--spread.project__poster--talk { aspect-ratio: 1649 / 1170; }
