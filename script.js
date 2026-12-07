@@ -50,3 +50,37 @@ const io = new IntersectionObserver(
 );
 
 document.querySelectorAll("[data-reveal]").forEach((el) => io.observe(el));
+
+// mobile burger menu
+(() => {
+  const nav = document.querySelector(".nav");
+  const center = nav && nav.querySelector(".nav__center");
+  const right = nav && nav.querySelector(".nav__right");
+  if (!nav || !center || !right) return;
+
+  // highlight current page
+  const here = location.pathname.split("/").pop() || "index.html";
+  const inProject = /\/(projects|talks)\//.test(location.pathname);
+  center.querySelectorAll("a").forEach((a) => {
+    const target = a.getAttribute("href").split("/").pop();
+    const parent = location.pathname.includes("/projects/") ? "productions.html" : "talks.html";
+    if (target === here || (inProject && target === parent)) a.setAttribute("aria-current", "page");
+  });
+
+  const btn = document.createElement("button");
+  btn.className = "nav__burger";
+  btn.type = "button";
+  btn.setAttribute("aria-label", "Menu");
+  btn.setAttribute("aria-expanded", "false");
+  btn.innerHTML = "<span></span><span></span><span></span>";
+  right.appendChild(btn);
+
+  const setOpen = (open) => {
+    document.body.classList.toggle("nav-open", open);
+    btn.setAttribute("aria-expanded", String(open));
+  };
+  btn.addEventListener("click", () => setOpen(!document.body.classList.contains("nav-open")));
+  center.querySelectorAll("a").forEach((a) => a.addEventListener("click", () => setOpen(false)));
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape") setOpen(false); });
+  window.addEventListener("resize", () => { if (window.innerWidth > 860) setOpen(false); });
+})();
