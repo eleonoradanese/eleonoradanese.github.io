@@ -929,7 +929,7 @@ main > .section:first-child {
 /* ---------- kuni ---------- */
 .section--kuni { background: transparent; }
 .section--kuni .section__lede { max-width: none; }
-.section--kuni .spotify { margin: clamp(32px, 4vw, 48px) 0 clamp(48px, 6vw, 80px); }
+.section--kuni .spotify { margin: clamp(28px, 3vw, 40px) 0 clamp(36px, 4vw, 56px); }
 
 .spotify {
   margin: 0;
@@ -1915,7 +1915,7 @@ main > .section:first-child {
 }
 
 /* ---------- kuni: music videos ---------- */
-.videos { margin: 0 0 clamp(56px, 7vw, 96px); }
+.videos { margin: 0 0 clamp(36px, 4vw, 56px); }
 .videos__grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -1964,11 +1964,11 @@ main > .section:first-child {
 }
 
 /* ---------- kuni: photo gallery ---------- */
-.kuni-gallery { margin-top: clamp(64px, 8vw, 120px); }
+.kuni-gallery { margin-top: clamp(36px, 4vw, 56px); }
 .kuni-gallery__grid { margin-top: clamp(20px, 2.5vw, 32px); }
 
 /* ---------- kuni: instagram link ---------- */
-.kuni-ig { margin-top: clamp(28px, 3.5vw, 44px); }
+.kuni-follow { margin-top: clamp(36px, 4vw, 56px); text-align: center; }
 @media (max-width: 760px) { .kuni-ig { display: flex; justify-content: center; padding: 14px 16px; } .kuni-ig__handle { display: none; } }
 .kuni-ig__icon { width: 18px; height: 18px; flex: none; }
 .kuni-ig__handle { font-weight: 500; letter-spacing: 0.06em; text-transform: none; opacity: 0.85; }
