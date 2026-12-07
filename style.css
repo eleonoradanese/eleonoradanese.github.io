@@ -1794,7 +1794,7 @@ main > .section:first-child {
 }
 @keyframes orbit-spin { to { transform: rotate(360deg); } }
 @media (prefers-reduced-motion: reduce) {
-  .role-orbit__spin { animation: none; }
+  .role-orbit__spin { animation-duration: 60s; }
 }
 
 .project__poster--spread,
