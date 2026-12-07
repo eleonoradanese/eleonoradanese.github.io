@@ -9,22 +9,42 @@
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
-<link rel="stylesheet" href="../style.css" />
+<link rel="icon" href="../favicon.svg" type="image/svg+xml" />
+<link rel="stylesheet" href="../style.css?v=13" />
 </head>
 <body>
 <header class="nav">
-  <a href="../index.html" class="nav__brand">ED</a>
-  <nav>
+  <div class="nav__left">
+    <a href="../index.html" class="nav__brand">ED</a>
+    <span class="nav__sep">/</span>
+    <span class="nav__role">Music Supervisor</span>
+  </div>
+  <nav class="nav__center">
     <ul class="nav__list">
-      <li><a href="../index.html#work">Work</a></li>
-      <li><a href="../index.html#kuni">Kuni</a></li>
-      <li><a href="../index.html#about">About</a></li>
-      <li><a href="../index.html#contact">Contact</a></li>
+      <li><a href="../index.html" data-en="Home" data-it="Home">Home</a></li>
+      <li><a href="../about.html" data-en="About" data-it="Su di me">About</a></li>
+      <li><a href="../productions.html" data-en="Productions" data-it="Lavori">Productions</a></li>
+      <li><a href="../background.html" data-en="Background" data-it="Background">Background</a></li>
+      <li><a href="../talks.html" data-en="Talks &amp; Press" data-it="Interventi">Talks &amp; Press</a></li>
+      <li><a href="../kuni.html">Kuni</a></li>
+      <li><a href="../contact.html" data-en="Contact" data-it="Contatti">Contact</a></li>
     </ul>
   </nav>
+  <div class="nav__right">
+    <div class="nav__lang-wrap">
+      <button class="nav__lang-btn" id="langEn" onclick="setLang('en')">ENG</button>
+      <span class="nav__lang-sep">·</span>
+      <button class="nav__lang-btn" id="langIt" onclick="setLang('it')">ITA</button>
+    </div>
+    <div class="nav__otw">
+      <span class="nav__otw-dot"></span>
+      <span data-en="Open to Work" data-it="Disponibile">Open to Work</span>
+      <span class="nav__otw-date" id="otwDate"></span>
+    </div>
+  </div>
 </header>
 <main class="project">
-  <a href="../index.html#work" class="project__back">← Back to filmography</a>
+  <a href="../productions.html" class="project__back">← Back to filmography</a>
 
   <header class="project__hero" data-reveal>
     <p class="project__eyebrow">Feature Film · 2024 · Venezia 81 — Selezione Ufficiale</p>
@@ -76,7 +96,7 @@
     </div>
   </section>
 
-  <a href="../index.html#work" class="project__back project__back--bottom">← Back to filmography</a>
+  <a href="../productions.html" class="project__back project__back--bottom">← Back to filmography</a>
 </main>
 <footer class="footer">
   <p>© <span id="year"></span> Eleonora Danese</p>
