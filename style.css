@@ -1935,3 +1935,7 @@ main > .section:first-child {
 @media (max-width: 760px) {
   .videos__grid { grid-template-columns: 1fr; }
 }
+
+/* ---------- kuni: photo gallery ---------- */
+.kuni-gallery { margin-top: clamp(64px, 8vw, 120px); }
+.kuni-gallery__grid { margin-top: clamp(20px, 2.5vw, 32px); }
