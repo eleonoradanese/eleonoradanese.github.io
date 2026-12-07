@@ -1789,3 +1789,10 @@ main > .section:first-child {
 @media (prefers-reduced-motion: reduce) {
   .role-orbit__svg { animation: none; }
 }
+
+.project__poster--spread,
+.project__poster--spread.project__poster--talk { aspect-ratio: 1649 / 1170; }
+.project__poster--spread a { display: block; width: 100%; height: 100%; }
+@media (max-width: 900px) {
+  .project__poster.project__poster--spread { max-width: none; aspect-ratio: 1649 / 1170; }
+}
