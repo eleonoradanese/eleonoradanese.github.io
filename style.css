@@ -1837,3 +1837,56 @@ main > .section:first-child {
   .talk-gallery--feature .talk-gallery__item--tall { grid-row: auto; }
 }
 .talk-gallery__credit { font-style: italic; }
+
+/* ---------- about: photo collage ---------- */
+.about-collage {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: clamp(14px, 2vw, 28px);
+  row-gap: clamp(20px, 3vw, 40px);
+  align-items: start;
+  margin-top: clamp(64px, 8vw, 120px);
+}
+.snap { margin: 0; position: relative; z-index: 1; }
+.snap__frame {
+  background: var(--white);
+  padding: clamp(6px, 0.7vw, 10px) clamp(6px, 0.7vw, 10px) 0;
+  box-shadow: 0 18px 40px -22px rgba(28, 22, 60, 0.45), 0 2px 6px rgba(28, 22, 60, 0.08);
+  transform: rotate(var(--tilt, 0deg));
+  transition: transform 0.6s var(--ease), box-shadow 0.6s var(--ease);
+}
+.snap__frame img { display: block; width: 100%; height: auto; }
+.snap figcaption {
+  font-family: var(--font-display);
+  font-size: clamp(14px, 1.1vw, 17px);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--coral);
+  padding: 8px 2px 9px;
+}
+.snap:hover { z-index: 3; }
+.snap:hover .snap__frame {
+  transform: rotate(0deg) scale(1.03);
+  box-shadow: 0 28px 60px -24px rgba(28, 22, 60, 0.55), 0 2px 6px rgba(28, 22, 60, 0.1);
+}
+.snap[data-reveal] { transition-delay: calc(var(--i, 0) * 90ms); }
+
+/* desktop: loose, overlapping arrangement */
+.snap--1 { grid-column: 1 / 4;   --tilt: -1.8deg; --i: 0; margin-top: clamp(30px, 4vw, 60px); }
+.snap--2 { grid-column: 4 / 9;   --tilt: 1.2deg;  --i: 1; }
+.snap--3 { grid-column: 9 / 13;  --tilt: -1.4deg; --i: 2; margin-top: clamp(50px, 7vw, 100px); }
+.snap--4 { grid-column: 4 / 8;   --tilt: 1.6deg;  --i: 0; margin-top: clamp(-70px, -4vw, -20px); }
+.snap--5 { grid-column: 9 / 12;  --tilt: -2deg;   --i: 1; margin-top: clamp(-30px, -1.5vw, 0px); }
+
+.about__photos--snap { display: block; position: sticky; top: 100px; padding: 0 clamp(8px, 2vw, 32px); }
+.snap--side { --tilt: 2deg; }
+
+@media (max-width: 760px) {
+  .about-collage { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 14px; row-gap: 18px; }
+  .snap--1, .snap--2, .snap--3, .snap--4, .snap--5 { grid-column: auto; margin-top: 0; }
+  .snap--2 { grid-column: 1 / -1; order: -1; }
+  .snap--3, .snap--5 { margin-top: 36px; }
+  .snap--1 { --tilt: -1.5deg; } .snap--2 { --tilt: 0.8deg; } .snap--3 { --tilt: 1.5deg; }
+  .snap--4 { --tilt: -1.2deg; } .snap--5 { --tilt: 1.5deg; }
+  .about__photos--snap { position: static; max-width: 360px; margin: 12px auto 0; }
+}
