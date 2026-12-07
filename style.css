@@ -981,8 +981,9 @@ main > .section:first-child {
 /* contact uses base section padding for uniform inter-section spacing */
 
 .section--contact { text-align: center; }
+.contact__wrap { width: fit-content; max-width: 100%; margin: 0 auto; }
 .contact__card { text-align: center;
-  max-width: 620px;
+  max-width: none;
   margin-left: auto;
   margin-right: auto;
   padding: clamp(24px, 3vw, 36px);
@@ -993,7 +994,7 @@ main > .section:first-child {
   font-size: clamp(84px, 14vw, 230px);
   line-height: 0.85;
   letter-spacing: -0.01em;
-  margin: 0 0 clamp(24px, 3vw, 40px);
+  margin: 0 0 clamp(10px, 1.2vw, 18px);
   text-align: center;
   color: var(--red);
   text-transform: uppercase;
@@ -1663,8 +1664,8 @@ main > .section:first-child {
 .project__title,
 .contact__title { color: var(--red); }
 
-.hero__name { color: var(--coral); }
-.hero__role { color: var(--red); }
+.hero__name { color: var(--red); }
+.hero__role { color: var(--coral); }
 
 .section__head { border-bottom-color: var(--red); }
 .project__hero { border-bottom-color: var(--red); }
