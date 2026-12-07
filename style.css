@@ -1978,3 +1978,9 @@ main > .section:first-child {
 @media (max-width: 900px) {
   .project__poster.project__poster--square { aspect-ratio: 1 / 1; }
 }
+
+/* ---------- homepage: wider portrait, taller hero, no top menu (trial) ---------- */
+@media (min-width: 861px) {
+  .hero { grid-template-columns: 1fr 1fr; min-height: 38vw; }
+  .page-home .nav__center { visibility: hidden; }
+}
