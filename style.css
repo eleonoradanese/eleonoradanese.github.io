@@ -1939,3 +1939,9 @@ main > .section:first-child {
 /* ---------- kuni: photo gallery ---------- */
 .kuni-gallery { margin-top: clamp(64px, 8vw, 120px); }
 .kuni-gallery__grid { margin-top: clamp(20px, 2.5vw, 32px); }
+
+/* ---------- kuni: instagram link ---------- */
+.kuni-ig { margin-top: clamp(28px, 3.5vw, 44px); }
+@media (max-width: 760px) { .kuni-ig { display: flex; justify-content: center; padding: 14px 16px; } .kuni-ig__handle { display: none; } }
+.kuni-ig__icon { width: 18px; height: 18px; flex: none; }
+.kuni-ig__handle { font-weight: 500; letter-spacing: 0.06em; text-transform: none; opacity: 0.85; }
